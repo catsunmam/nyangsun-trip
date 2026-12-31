@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>냥순이 여행 모음</title>
+<meta name="description" content="냥순이 여행쇼츠에 나온 숙소를 지역별로 모았어요.">
+<meta property="og:title" content="냥순이 여행 모음">
+<meta property="og:description" content="냥순이 여행쇼츠에 나온 숙소를 지역별로 모았어요.">
+<link rel="icon" href="img/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--mint:#7cc9b2;--deep:#23705b;--brown:#43281d;--soft:#75594c;--yellow:#ffd22e;--blush:#e9f7f1;--line:#cfe7de}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--brown);color-scheme:light;font:15px/1.35 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.2;margin:0}
+.wrap{max-width:1560px;margin:0 auto;padding-inline:12px}
+header{background-color:var(--mint);background-image:radial-gradient(circle,#eafaf4 4px,transparent 4.6px),radial-gradient(circle,#eafaf4 4px,transparent 4.6px);background-size:44px 44px;background-position:0 0,22px 22px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:92px}
+header img{display:block;width:78px;height:78px;border-radius:50%;border:3px solid #fff}
+h1{font-size:25px;background:#fff;border-radius:14px;padding:10px 14px}
+.ad{background:var(--brown);color:#fff;font-size:13px;line-height:1.4}
+.ad p{margin:0 auto;padding-block:6px}
+.find{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);padding-block:8px}
+input{width:100%;height:44px;border:2px solid var(--brown);border-radius:12px;padding:0 14px;font:500 16px "Noto Sans KR",sans-serif;color:var(--brown);background:#fff}
+input::placeholder{color:#80675c}
+nav{display:flex;gap:6px;overflow-x:auto;padding:7px 12px 0;margin:0 -12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-width:48px;height:40px;padding:0 13px;border:0;border-radius:20px;background:var(--blush);color:var(--deep);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--deep);color:#fff}
+.count{margin:10px 0 0;font-size:13.5px;color:var(--soft)}
+.list{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);padding:8px 0 16px;margin:0;list-style:none}
+.trip{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;scroll-margin-top:112px}
+.shot{position:relative;display:block;aspect-ratio:3/2;background:var(--blush)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.no{position:absolute;left:6px;top:6px;background:var(--yellow);color:var(--brown);border-radius:10px;padding:2px 8px;font:400 14px/1.3 Jua,sans-serif}
+.info{padding:7px 9px 0}
+.place{color:var(--deep);font-weight:700;font-size:13px}
+h2{font-size:15.5px;margin:1px 0 0}
+.pt{display:none;margin:3px 0 0;color:var(--soft);font-size:12.5px}
+.book{display:flex;flex-wrap:wrap;gap:5px;padding:7px 8px 8px;margin-top:auto}
+.book a{flex:1 1 40%;display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:8px;background:var(--deep);color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.book a:first-child:nth-last-child(3){flex-basis:100%}
+.book a:hover{background:#185543}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.none{padding:48px 0;text-align:center}
+footer{background:var(--blush);font-size:13.5px;line-height:1.55;padding-block:18px 32px}
+footer p{margin:0 0 6px}
+[hidden]{display:none!important}
+@media(min-width:600px){.list{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.pt{display:block}}
+@media(min-width:900px){.trip{scroll-margin-top:76px}.find .wrap{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:center}nav{padding:0;margin:0;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>냥순이 여행 모음</h1><img src="img/profile.jpg" width="78" height="78" alt=""></div></header>
+<div class="ad"><p class="wrap">[광고] 이 페이지에는 세시간전 제휴링크와 쿠팡 파트너스 제휴링크가 포함되어 있으며, 링크를 통해 구매·예약할 경우 수수료가 지급됩니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
+<div class="find"><div class="wrap">
+<input id="q" type="search" placeholder="번호나 지역 (예: 17, 제주)" aria-label="번호나 지역" autocomplete="off" enterkeyhint="search">
+<nav id="nav" aria-label="지역 고르기"></nav>
+</div></div>
+<main class="wrap"><p class="count" id="count" aria-live="polite"></p><ul class="list" id="list"></ul>
+<p class="none" id="none" hidden>찾는 여행이 없어요. 번호만 숫자로 넣어 보세요.</p>
+<noscript>목록을 보려면 자바스크립트를 켜 주세요.</noscript></main>
+<footer><div class="wrap"><p>요금과 운영 시간은 자주 바뀌니 예약 전에 꼭 확인해 주세요.</p><p>냥순이는 AI로 만든 캐릭터예요.</p></div></footer>
+<script src="trips.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const link=(t,href,ad)=>el("a",{href,target:"_blank",rel:ad?"sponsored nofollow noopener":"noopener",textContent:t});
+const cards=TRIPS.map(t=>{
+  const img=el("img",{alt:t.place+" 숙소 사진",loading:"lazy",width:480,height:360});
+  img.onerror=()=>{img.onerror=null;img.src="img/drive.jpg"};
+  img.src=`img/${t.no}.jpg`;
+  const shot=link("",t.book[0][1],true);shot.className="shot";shot.setAttribute("aria-label",`${t.no}번 ${t.place} ${t.book[0][0]}에서 보기 (광고)`);
+  shot.append(img,el("span",{className:"no",textContent:t.no+"번"}));
+  const b=el("div",{className:"book"},...t.book.map(([n,u])=>{const a=link(n,u,true);a.setAttribute("aria-label",`${t.no}번 ${t.place} ${n}에서 예약 (광고)`);return a}));
+  return el("li",{className:"trip",id:"t"+t.no},shot,el("div",{className:"info"},el("span",{className:"place",textContent:t.place}),el("h2",{textContent:t.title}),el("p",{className:"pt",textContent:t.points.join(" · ")})),b);
+});
+$("list").append(...cards);
+for(const a of new Set(TRIPS.map(t=>t.area)))$("nav").append(el("button",{type:"button",textContent:a}));
+const flat=s=>s.toLowerCase().replace(/\s+/g,"");
+const show=()=>{
+  const q=flat($("q").value),num=q.match(/^(\d+)번?$/);let hit=0,n=0;
+  TRIPS.forEach((t,i)=>{const ok=!q||(num?t.no===+num[1]:flat(t.area+t.place+t.title+t.points.join("")).includes(q));cards[i].hidden=!ok;if(ok){hit++;n+=t.book.length}});
+  $("none").hidden=hit>0;$("count").textContent=hit?`여행지 ${hit}곳 · 예약 링크 ${n}개`:"";
+  for(const b of $("nav").children)b.setAttribute("aria-pressed",b.textContent===$("q").value);
+};
+$("q").addEventListener("input",show);
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("q").value=b.getAttribute("aria-pressed")==="true"?"":b.textContent;show()});
+const go=()=>{const m=location.hash.match(/^#(\d+)$/);if(m){$("q").value=m[1];show()}};
+addEventListener("hashchange",go);show();go();
+}
+</script>
+</body>
+</html>
